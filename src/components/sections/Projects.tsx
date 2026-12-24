@@ -1,17 +1,18 @@
 import { Link } from 'react-router-dom'
 import { sectionCopy } from '../../data/copy'
 import { featuredProjects, moreProjects, projects } from '../../data/projects'
-import { profile, profileText } from '../../data/profile'
 import { extraStackLabel, projectDisplayName, projectStatusLabel } from '../../lib/projectView'
 import type { Project } from '../../lib/schema'
 import { Section } from '../layout/Section'
 import { Card } from '../ui/Card'
 import { Chip } from '../ui/Chip'
 import { ProjectArt } from '../ui/ProjectArt'
+import { ProjectLinks } from '../ui/ProjectLinks'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeader } from '../ui/SectionHeader'
 
 const STACK_PREVIEW = 4
+const FEATURE_PREVIEW = 3
 
 function ProjectStatus({ project }: { project: Project }) {
   const label = projectStatusLabel(project.status)
@@ -37,6 +38,25 @@ function StackChips({ stack }: { stack: readonly string[] }) {
         </li>
       ) : null}
     </ul>
+  )
+}
+
+function FeaturePreview({ project }: { project: Project }) {
+  const copy = sectionCopy.projects
+  const items = (project.features ?? []).flatMap((group) => group.items).slice(0, FEATURE_PREVIEW)
+  if (items.length === 0) return null
+
+  return (
+    <div className="mt-4">
+      <p className="m-0 font-mono text-[length:var(--text-xs)] uppercase tracking-[0.14em] text-muted">
+        {copy.features}
+      </p>
+      <ul className="mt-2 mb-0 list-disc space-y-1 pl-5 text-[length:var(--text-sm)] text-muted">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -76,15 +96,15 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
               </Link>
             </h3>
             {overview ? (
-              <p className="mt-2 mb-0 line-clamp-2 text-[length:var(--text-sm)] text-muted">
-                {overview}
-              </p>
+              <p className="mt-2 mb-0 text-[length:var(--text-sm)] text-muted">{overview}</p>
             ) : null}
+            <FeaturePreview project={project} />
             <StackChips stack={project.stack} />
+            <ProjectLinks links={project.links} className="mt-3" />
             <Link
               to={`/projects/${project.slug}`}
               state={{ fromHome: true }}
-              className="mt-5 inline-flex min-h-11 items-center text-sm font-medium text-accent no-underline"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-accent no-underline"
             >
               {copy.readCaseStudy}
             </Link>
@@ -96,21 +116,42 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
 }
 
 function MoreCard({ project, index }: { project: Project; index: number }) {
+  const copy = sectionCopy.projects
   const name = projectDisplayName(project)
   const overview = project.overview
+  const isPlaceholder = Boolean(project.placeholder)
 
   return (
     <li className="min-w-0">
       <Reveal delay={index * 0.04} className="h-full">
         <Card className="project-card project-card-compact h-full p-4">
-          <div className="flex min-w-0 items-start gap-3">
+          <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start">
             <ProjectArt theme={project.theme} size="compact" />
             <div className="min-w-0 flex-1">
-              <h3 className="m-0 text-[length:var(--text-base)] font-medium tracking-tight">{name}</h3>
+              {isPlaceholder ? (
+                <p className="m-0 mb-2">
+                  <Chip>{copy.placeholder}</Chip>
+                </p>
+              ) : null}
+              <h3 className="m-0 text-[length:var(--text-base)] font-medium tracking-tight">
+                {isPlaceholder ? (
+                  name
+                ) : (
+                  <Link
+                    to={`/projects/${project.slug}`}
+                    state={{ fromHome: true }}
+                    className="inline-flex min-h-11 items-center text-fg no-underline hover:text-accent"
+                  >
+                    {name}
+                  </Link>
+                )}
+              </h3>
               {overview ? (
                 <p className="mt-2 mb-0 text-[length:var(--text-sm)] text-muted">{overview}</p>
               ) : null}
+              <FeaturePreview project={project} />
               <StackChips stack={project.stack} />
+              <ProjectLinks links={project.links} className="mt-3" />
             </div>
           </div>
         </Card>
@@ -121,19 +162,15 @@ function MoreCard({ project, index }: { project: Project; index: number }) {
 
 export function Projects() {
   const copy = sectionCopy.projects
-  const ndaNote = profileText(profile.ndaNote)
 
   if (projects.length === 0) return null
 
   return (
     <Section id="projects" labelledBy={copy.headingId} reveal={false}>
       <SectionHeader eyebrow={copy.eyebrow} title={copy.title} headingId={copy.headingId} />
-      <Reveal>
-        <p className="-mt-6 mb-3 max-w-3xl text-[length:var(--text-sm)] text-muted">{copy.subline}</p>
-      </Reveal>
-      {ndaNote ? (
+      {copy.subline ? (
         <Reveal>
-          <p className="mt-0 mb-8 max-w-3xl text-[length:var(--text-sm)] text-muted">{ndaNote}</p>
+          <p className="-mt-6 mb-8 max-w-3xl text-[length:var(--text-sm)] text-muted">{copy.subline}</p>
         </Reveal>
       ) : null}
 

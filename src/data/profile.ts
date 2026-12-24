@@ -35,37 +35,27 @@ export type Profile = {
   certifications: string[]
 }
 
-const stats: Stat[] = [
-  { value: '5+', label: 'Years experience' },
-  { value: '9+', label: 'Projects delivered' },
-  { value: '5+', label: 'Built end-to-end' },
-  { value: 'iOS + Android', label: 'Cross-platform delivery' },
-]
+const stats: Stat[] = [{ value: '5+', label: 'Years experience' }]
 
 export const profile: Profile = {
   name: 'Pratik Moyde',
   title: 'Senior React Native Developer',
-  tagline: 'I build production iOS & Android apps — BLE, real-time, offline-first.',
+  tagline: 'I build production Android and iOS apps with React Native.',
   subline:
-    'I build scalable, high-performance mobile and web applications that solve real-world problems.',
+    'Scalable mobile products with hardware integrations, real-time communication, and clear application architecture.',
   location: 'Indore, Madhya Pradesh, India',
   summary:
-    '5+ years building, optimizing and shipping cross-platform apps for Android and iOS. React Native CLI, TypeScript, New Architecture, native Android/iOS integrations, BLE, real-time communication, offline-first. Manages client projects, implementation and production releases on both stores.',
+    'Senior React Native developer with 5+ years building scalable mobile applications and shipping production Android and iOS products. Work spans hardware integrations, real-time communication, and application architecture for client and product teams.',
   stats: stats.filter((stat) => isFilled(stat.value) && isFilled(stat.label)),
-  proof: filledList([
-    '80%+ test coverage',
-    'sub-200ms live UI updates over Socket.IO',
-    'secure token storage + certificate pinning',
-  ]),
-  ndaNote:
-    'Client work is under NDA. Project names and screenshots are withheld; detailed walkthroughs are available on request.',
+  proof: filledList([]),
+  ndaNote: '',
   openTo: 'Open to full-time and freelance',
   email: 'pratikmoyde1925@gmail.com',
   phone: '+91 7400551925',
   whatsapp: 'https://wa.me/917400551925',
   whatsappMessage: 'Hi Pratik, I found your portfolio and wanted to talk about...',
   linkedin: 'https://www.linkedin.com/in/pratik-moyde-194439210',
-  github: 'https://github.com/pratikmoyde',
+  github: 'https://github.com/PratikMoyde',
   medium: 'https://medium.com/@pratikmoyde1925',
   resumePath: '/Pratik_Moyde_Resume.pdf',
   resumeFileName: 'Pratik_Moyde_Resume.pdf',

@@ -1,5 +1,5 @@
 import { profile, profileLink, profileText } from './profile'
-import { getFeaturedProjectBySlug } from './projects'
+import { getProjectBySlug } from './projects'
 import { projectDisplayName } from '../lib/projectView'
 
 export const siteCopy = {
@@ -78,7 +78,7 @@ export function personJsonLd(origin = resolvedSiteUrl()) {
 }
 
 export function projectSeoTitle(slug: string): string | undefined {
-  const project = getFeaturedProjectBySlug(slug)
+  const project = getProjectBySlug(slug)
   if (!project) return undefined
   return `${projectDisplayName(project)} · ${siteName()}`
 }

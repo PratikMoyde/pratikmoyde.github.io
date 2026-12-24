@@ -1,7 +1,7 @@
 export const sectionCopy = {
   about: {
     eyebrow: 'About',
-    title: 'About',
+    title: 'About me',
     headingId: 'about-heading',
     focusLabel: 'What I do',
     exploringLabel: 'Now exploring',
@@ -9,7 +9,7 @@ export const sectionCopy = {
   },
   skills: {
     eyebrow: 'Skills',
-    title: 'Skills',
+    title: 'Technical skills',
     headingId: 'skills-heading',
   },
   experience: {
@@ -20,17 +20,25 @@ export const sectionCopy = {
   },
   projects: {
     eyebrow: 'Projects',
-    title: 'Selected work',
+    title: 'Featured projects',
     headingId: 'projects-heading',
-    subline: '9+ projects delivered · 5+ built end-to-end',
+    subline: 'Selected mobile products. Store and website links are included where they are public.',
     more: 'More work',
     moreId: 'projects-more',
-    readCaseStudy: 'View case study',
+    readCaseStudy: 'View details',
     extraStack: '+{count}',
+    features: 'Key features',
+    placeholder: 'Placeholder',
+    linksLabel: 'Project links',
     status: {
       shipped: 'Shipped',
       'in-progress': 'In progress',
     },
+  },
+  expertise: {
+    eyebrow: 'Expertise',
+    title: 'Achievements & expertise',
+    headingId: 'expertise-heading',
   },
 } as const
 
@@ -59,22 +67,23 @@ export const projectPageCopy = {
   ndaTitle: 'Under NDA',
   walkthrough: 'Ask for a walkthrough',
   walkthroughHref: '/#contact',
+  links: 'Links',
 } as const
 
 export const heroCopy = {
   headingId: 'hero-heading',
   keyword: 'React Native',
-  viewProjects: 'View my work',
+  viewProjects: 'View Projects',
   contactMe: 'Contact me',
   statsLabel: 'Highlights',
   proofLabel: 'Proof points',
   marqueeLabel: 'Technologies',
   phoneLabel: 'Abstract mobile app preview',
-  chips: ['BLE', 'Socket.IO', 'FCM'],
+  chips: ['BLE', 'Socket.IO', 'React Native'],
 } as const
 
 export const resumeCopy = {
-  download: 'Download resume',
+  download: 'Download Resume',
   short: 'Resume',
 } as const
 

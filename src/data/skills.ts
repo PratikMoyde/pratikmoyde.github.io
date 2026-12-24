@@ -7,78 +7,28 @@ export type SkillGroup = {
 
 const rawSkills: SkillGroup[] = [
   {
-    group: 'Mobile',
+    group: 'Mobile Development',
     items: [
-      'React Native CLI',
-      'JavaScript ES6+',
-      'TypeScript',
+      'React Native',
       'React Navigation',
-      'React.js (working)',
+      'Bluetooth Low Energy (BLE)',
+      'Native Android & iOS integrations',
+      'Performance Optimization',
+      'OTA Updates',
+      'Mobile App Architecture',
     ],
   },
   {
-    group: 'Architecture',
-    items: [
-      'New Architecture',
-      'Hermes',
-      'JSI',
-      'TurboModules',
-      'Reanimated',
-      'Worklets',
-      'FlashList',
-      'Profiling',
-    ],
+    group: 'Frontend',
+    items: ['React.js', 'JavaScript (ES6+)', 'TypeScript', 'Redux / Recoil'],
   },
   {
-    group: 'State',
-    items: ['Redux', 'Redux Toolkit', 'Context API'],
+    group: 'Backend Integration',
+    items: ['REST APIs / GraphQL', 'Firebase', 'Socket.IO'],
   },
   {
-    group: 'API / Backend',
-    items: [
-      'REST',
-      'GraphQL',
-      'Apollo Client',
-      'Axios',
-      'Zod',
-      'Firebase Auth / Firestore / FCM',
-      'Socket.IO',
-      'WebSockets',
-    ],
-  },
-  {
-    group: 'Storage / Offline',
-    items: ['SQLite', 'MMKV', 'Realm', 'Offline-first'],
-  },
-  {
-    group: 'Native / Device',
-    items: [
-      'Kotlin',
-      'Java',
-      'Swift',
-      'Native Modules',
-      'BLE',
-      'Background services',
-      'Geolocation',
-    ],
-  },
-  {
-    group: 'Quality',
-    items: ['Jest', 'RN Testing Library', 'TDD', 'ESLint', 'Prettier', 'Sentry', 'Flipper'],
-  },
-  {
-    group: 'Release',
-    items: [
-      'Play Console',
-      'App Store Connect',
-      'TestFlight',
-      'APK / AAB',
-      'Signing',
-      'OTA updates',
-      'Git / GitHub / GitLab',
-      'Android Studio',
-      'Xcode',
-    ],
+    group: 'Tools',
+    items: ['Git / GitHub / GitLab', 'Android Studio', 'Xcode'],
   },
 ]
 

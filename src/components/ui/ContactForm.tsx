@@ -231,7 +231,7 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="grid gap-4">
+      <div className="grid min-w-0 gap-4">
         <div>
           <label htmlFor={nameId} className="mb-1.5 block text-[length:var(--text-sm)] text-fg">
             {copy.name}

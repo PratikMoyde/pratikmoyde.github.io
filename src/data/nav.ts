@@ -4,6 +4,7 @@ export const sectionIds = [
   'skills',
   'experience',
   'projects',
+  'expertise',
   'contact',
 ] as const
 
@@ -15,6 +16,7 @@ export const navItems: { id: SectionId; label: string }[] = [
   { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'expertise', label: 'Expertise' },
   { id: 'contact', label: 'Contact' },
 ]
 

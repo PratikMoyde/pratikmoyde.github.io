@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { domAnimation, LazyMotion, MotionConfig } from 'framer-motion'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { routerBasename } from './lib/paths'
 import { Analytics } from './components/layout/Analytics'
 import { DocumentHead } from './components/layout/DocumentHead'
 import { Footer } from './components/layout/Footer'
@@ -22,7 +23,7 @@ export default function App() {
   return (
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
-        <BrowserRouter>
+        <BrowserRouter basename={routerBasename()}>
           <DocumentHead />
           <Analytics />
           <ScrollToTop />

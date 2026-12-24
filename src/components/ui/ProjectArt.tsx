@@ -150,6 +150,16 @@ function CommerceArt() {
   )
 }
 
+function PlaceholderArt() {
+  return (
+    <>
+      <rect x="34" y="24" width="92" height="52" rx="10" fill="color-mix(in srgb, currentColor 10%, transparent)" />
+      <rect x="34" y="24" width="92" height="52" rx="10" />
+      <path d="M50 44h60M50 56h40" />
+    </>
+  )
+}
+
 function ScanArt() {
   return (
     <>
@@ -171,6 +181,7 @@ const artByTheme: Record<ProjectTheme, () => ReactNode> = {
   booking: BookingArt,
   commerce: CommerceArt,
   scan: ScanArt,
+  placeholder: PlaceholderArt,
 }
 
 export function ProjectArt({ theme, size = 'card', className = '' }: ProjectArtProps) {

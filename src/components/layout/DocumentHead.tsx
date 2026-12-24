@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { uiCopy } from '../../data/nav'
-import { getFeaturedProjectBySlug } from '../../data/projects'
+import { getProjectBySlug } from '../../data/projects'
 import {
   absoluteUrl,
   personJsonLd,
@@ -44,7 +44,7 @@ export function DocumentHead() {
   useEffect(() => {
     const origin = resolvedSiteUrl()
     const projectMatch = pathname.match(/^\/projects\/([^/]+)\/?$/)
-    const project = projectMatch ? getFeaturedProjectBySlug(projectMatch[1]) : undefined
+    const project = projectMatch ? getProjectBySlug(projectMatch[1]) : undefined
     const isNotFound = pathname !== '/' && !project
     const title = project
       ? (projectSeoTitle(project.slug) ?? siteTitle())

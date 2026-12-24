@@ -7,16 +7,16 @@ export type AboutFocus = {
 
 const rawFocus: AboutFocus[] = [
   {
-    title: 'Cross-platform delivery',
-    body: '5+ years building, optimizing and shipping cross-platform apps for Android and iOS with React Native CLI and TypeScript, including production releases on both stores.',
+    title: 'Scalable mobile applications',
+    body: '5+ years building scalable mobile applications and shipping production experiences for Android and iOS.',
   },
   {
-    title: 'Native & BLE',
-    body: 'Native Android and iOS integrations in Kotlin, Java and Swift, including native modules and BLE peripheral communication.',
+    title: 'Hardware and real-time systems',
+    body: 'Hardware integrations, including Bluetooth Low Energy, and real-time communication for connected mobile products.',
   },
   {
-    title: 'Real-time & offline-first',
-    body: 'Real-time communication with Socket.IO and WebSockets, and offline-first storage with SQLite, MMKV and Realm.',
+    title: 'Application architecture',
+    body: 'Mobile app architecture that keeps navigation, state, native integrations, and release workflows maintainable as products grow.',
   },
 ]
 

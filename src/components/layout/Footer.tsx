@@ -1,5 +1,6 @@
 import { footerCopy, resumeCopy } from '../../data/copy'
 import { profile, profileResume, profileText } from '../../data/profile'
+import { withBase } from '../../lib/paths'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { getScrollBehavior } from '../../lib/motion'
 import { SocialLinks } from '../ui/SocialLinks'
@@ -30,7 +31,7 @@ export function Footer() {
         <div className="flex flex-wrap items-center gap-3">
           {resume ? (
             <a
-              href={resume.href}
+              href={withBase(resume.href)}
               download={resume.fileName}
               className="inline-flex min-h-11 items-center text-sm text-fg no-underline"
             >

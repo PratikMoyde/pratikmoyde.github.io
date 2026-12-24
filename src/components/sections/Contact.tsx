@@ -128,7 +128,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.08} className="min-w-0">
-          <Card className="p-5">
+          <Card className="min-w-0 p-5">
             <h3 className="mt-0 mb-4 text-[length:var(--text-lg)] font-medium">{contactCopy.formTitle}</h3>
             <ContactForm />
           </Card>

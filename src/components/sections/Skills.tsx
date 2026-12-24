@@ -8,14 +8,10 @@ import { Reveal } from '../ui/Reveal'
 import { SectionHeader } from '../ui/SectionHeader'
 
 const bentoSpan: Record<string, string> = {
-  Mobile: 'lg:col-span-2',
-  Architecture: 'lg:col-span-2 lg:row-span-2',
-  State: 'lg:col-span-1',
-  'API / Backend': 'lg:col-span-2',
-  'Storage / Offline': 'lg:col-span-1',
-  'Native / Device': 'lg:col-span-2',
-  Quality: 'lg:col-span-2',
-  Release: 'lg:col-span-2',
+  'Mobile Development': 'lg:col-span-2',
+  Frontend: 'lg:col-span-2',
+  'Backend Integration': 'lg:col-span-2',
+  Tools: 'lg:col-span-2',
 }
 
 export function Skills() {
@@ -24,7 +20,7 @@ export function Skills() {
   return (
     <Section id="skills" labelledBy={copy.headingId} reveal={false}>
       <SectionHeader eyebrow={copy.eyebrow} title={copy.title} headingId={copy.headingId} />
-      <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
         {skills.map((group, index) => (
           <Reveal
             key={group.group}

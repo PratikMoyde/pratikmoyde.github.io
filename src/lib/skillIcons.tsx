@@ -1,74 +1,64 @@
 import type { ReactNode } from 'react'
+import {
+  Bluetooth,
+  Gauge,
+  Layers,
+  RefreshCw,
+  Smartphone,
+  Workflow,
+} from 'lucide-react'
 import type { IconType } from 'react-icons'
 import {
   SiAndroidstudio,
-  SiApollographql,
-  SiApple,
-  SiAxios,
-  SiBluetooth,
-  SiEslint,
   SiFirebase,
   SiGit,
-  SiGoogleplay,
   SiGraphql,
-  SiHermes,
-  SiHuggingface,
   SiJavascript,
-  SiJest,
-  SiKotlin,
-  SiLangchain,
-  SiOpenjdk,
-  SiPrettier,
-  SiPython,
   SiReact,
+  SiRecoil,
   SiRedux,
-  SiSentry,
   SiSocketdotio,
-  SiSqlite,
-  SiSwift,
-  SiTestinglibrary,
   SiTypescript,
   SiXcode,
-  SiZod,
 } from 'react-icons/si'
 
-const icons: Record<string, IconType> = {
+const brandIcons: Record<string, IconType> = {
+  'React Native': SiReact,
   'React Native CLI': SiReact,
+  'JavaScript (ES6+)': SiJavascript,
   'JavaScript ES6+': SiJavascript,
   TypeScript: SiTypescript,
+  'React.js': SiReact,
   'React.js (working)': SiReact,
-  Hermes: SiHermes,
+  'Redux / Recoil': SiRedux,
   Redux: SiRedux,
-  'Redux Toolkit': SiRedux,
+  Recoil: SiRecoil,
+  'REST APIs / GraphQL': SiGraphql,
   GraphQL: SiGraphql,
-  'Apollo Client': SiApollographql,
-  Axios: SiAxios,
-  Zod: SiZod,
+  Firebase: SiFirebase,
   'Firebase Auth / Firestore / FCM': SiFirebase,
   'Socket.IO': SiSocketdotio,
-  SQLite: SiSqlite,
-  Kotlin: SiKotlin,
-  Java: SiOpenjdk,
-  Swift: SiSwift,
-  BLE: SiBluetooth,
-  Jest: SiJest,
-  'RN Testing Library': SiTestinglibrary,
-  ESLint: SiEslint,
-  Prettier: SiPrettier,
-  Sentry: SiSentry,
-  'Play Console': SiGoogleplay,
-  'App Store Connect': SiApple,
-  TestFlight: SiApple,
   'Git / GitHub / GitLab': SiGit,
   'Android Studio': SiAndroidstudio,
   Xcode: SiXcode,
-  Python: SiPython,
-  'Hugging Face': SiHuggingface,
-  LangChain: SiLangchain,
+}
+
+const lucideIcons: Record<string, typeof Bluetooth> = {
+  'Bluetooth Low Energy (BLE)': Bluetooth,
+  BLE: Bluetooth,
+  'Native Android & iOS integrations': Smartphone,
+  'Performance Optimization': Gauge,
+  'OTA Updates': RefreshCw,
+  'Mobile App Architecture': Layers,
+  'React Navigation': Workflow,
 }
 
 export function skillIcon(name: string): ReactNode {
-  const Icon = icons[name]
-  if (!Icon) return null
-  return <Icon size={14} />
+  const Brand = brandIcons[name]
+  if (Brand) return <Brand size={14} />
+
+  const Lucide = lucideIcons[name]
+  if (Lucide) return <Lucide size={14} />
+
+  return null
 }

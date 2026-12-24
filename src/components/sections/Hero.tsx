@@ -174,16 +174,9 @@ export function Hero() {
 
               <Reveal delay={0.24}>
                 <div className="hero-ctas mt-4 flex flex-wrap items-center gap-2 md:mt-5 md:gap-3">
+                  <ResumeLink />
                   <Button href="#projects" onClick={(event) => go(event, 'projects')}>
                     {heroCopy.viewProjects}
-                  </Button>
-                  <ResumeLink />
-                  <Button
-                    href="#contact"
-                    variant="tertiary"
-                    onClick={(event) => go(event, 'contact')}
-                  >
-                    {heroCopy.contactMe}
                   </Button>
                 </div>
               </Reveal>

@@ -2,6 +2,7 @@ import { cleanText, filledList, isFilled } from '../lib/content'
 import {
   projectSchema,
   type Project,
+  type ProjectLink,
   type ProjectStatus,
   type ProjectTheme,
   type ProjectTier,
@@ -25,238 +26,158 @@ type RawProject = {
   services?: string[]
   deployment?: string[]
   stack: string[]
+  links?: ProjectLink[]
+  placeholder?: boolean
 }
 
 const rawProjects: RawProject[] = [
   {
-    slug: 'community-platform',
-    title: 'Community & Social Platform',
+    slug: 'upopolis',
+    title: 'Upopolis – Mobile Community Platform',
     theme: 'community',
     tier: 'featured',
-    status: 'shipped to TestFlight + Play internal testing [CONFIRM production]',
-    role: 'Senior React Native developer [CONFIRM]',
+    status: 'shipped',
     overview:
-      'Cross-platform iOS/Android community app: social feed, groups, friends, real-time chat and push notifications, backed by a REST API.',
+      'Mobile community platform for a moderated youth network. Members share updates, join groups, make friends, and chat in a private community app.',
     features: [
       {
-        group: 'Auth',
+        group: 'Community',
         items: [
-          'email/username login, JWT access + rotating refresh tokens, OTP password reset, remember-me sessions',
+          'Home feed with posts, likes, and comments',
+          'Public groups with discussions, events, and shared files',
+          'Friend requests and private chat with text, images, GIFs, and voice messages',
+          'Notifications for messages, friend requests, and group activity',
         ],
       },
       {
-        group: 'Feed',
+        group: 'Safety and account',
         items: [
-          'paginated posts, multi-media posts with in-app video trim and image crop, moderation-ready approval flow, likes, bookmarks, nested comments, mentions, report, edit, delete',
-        ],
-      },
-      {
-        group: 'Profiles',
-        items: [
-          'scroll-linked collapsing header with sticky tabs, per-field privacy visibility, avatar/cover upload',
-        ],
-      },
-      {
-        group: 'Friends',
-        items: ['send/cancel/accept/reject requests, remove friend, live relationship state'],
-      },
-      {
-        group: 'Groups',
-        items: [
-          'public/private groups, join/leave, group feed, forum, shared files with per-file download progress, members, events, media',
-        ],
-      },
-      {
-        group: 'Chat',
-        items: [
-          'real-time 1:1 messaging with text, images, GIFs, voice notes; on-device media caching [CONFIRM shipped]',
-        ],
-      },
-      {
-        group: 'Notifications',
-        items: [
-          'push + in-app list, unread badge, swipe actions, deep linking by notification type',
-        ],
-      },
-      {
-        group: 'Settings',
-        items: [
-          'change password/username (debounced availability check), notification preferences, EN/FR localisation [CONFIRM], light/dark theme [CONFIRM]',
+          'Administrator review before posts appear',
+          'Reporting for posts and groups',
+          'Profile visibility controls and account settings',
         ],
       },
     ],
-    engineering: [
-      'Redux Toolkit + RTK Query with centralized token refresh, request logging and error mapping',
-      'redux-persist + MMKV; react-hook-form + Zod; strict service-layer separation',
-      'Reusable loading/empty/error system (shimmer skeletons); debounce and request-lock for repeatable actions',
-      'Reanimated + worklets for scroll-linked and gesture animations without per-frame React state updates',
-      'Memory-safe media handling; diagnosed Android crashes on high-bitrate camera video [CONFIRM outcome]',
+    stack: ['React Native', 'TypeScript', 'React Navigation', 'Socket.IO', 'Firebase'],
+    links: [
+      { label: 'Website', href: 'https://www.upopolis.com/' },
+      { label: 'App Store', href: 'https://apps.apple.com/us/app/upopolis/id6814128542' },
     ],
-    services: [
-      'Object storage with presigned uploads',
-      'Firebase Cloud Messaging',
-      'Notifee',
-      'Firebase Crashlytics',
-      'Socket.IO',
-      'REST API',
-      'Google Play In-App Updates [CONFIRM]',
-    ],
-    deployment: [
-      'TestFlight and Google Play internal testing',
-      'Signed AAB/IPA builds',
-      'Debug vs release separation',
-      'In-app update prompts [CONFIRM]',
+  },
+  {
+    slug: 'centarc-global',
+    title: 'Centarc Global – Personal Safety Application',
+    theme: 'safety',
+    tier: 'featured',
+    status: 'shipped',
+    overview:
+      'Personal safety application for emergency assistance. Users can alert trusted contacts, share live location and audio, and trigger emergency workflows from the app or connected hardware.',
+    features: [
+      {
+        group: 'Emergency response',
+        items: [
+          'Real-time emergency alerts with notifications',
+          'Live location tracking and sharing with emergency contacts',
+          'Audio during emergency situations',
+          'Offline SMS alerts for low or no internet connectivity',
+          'Silent and loud alert modes',
+        ],
+      },
+      {
+        group: 'Safety tools',
+        items: [
+          'Safety timers and geofencing-based alerts',
+          'Consent-based emergency contact management',
+          'Alert history and tracking',
+          'Multilingual interface',
+        ],
+      },
     ],
     stack: [
       'React Native',
-      'TypeScript',
-      'React Navigation',
-      'Redux Toolkit',
-      'RTK Query',
-      'MMKV',
-      'Reanimated',
-      'Socket.IO',
-      'Firebase',
+      'Bluetooth Low Energy (BLE)',
+      'Native Android & iOS integrations',
+      'REST APIs',
     ],
-  },
-  {
-    slug: 'safety-platform',
-    title: 'Personal Safety & SOS Platform',
-    theme: 'safety',
-    tier: 'featured',
-    status: '[TODO]',
-    overview:
-      'Personal-safety app paired with a custom Bluetooth wearable for SOS alerts and live safety features.',
-    features: [
+    links: [
+      { label: 'Website', href: 'https://www.centarcglobal.com/' },
+      { label: 'App Store', href: 'https://apps.apple.com/app/centarcglobal/id6667116162' },
       {
-        group: 'Product',
-        items: [
-          'SOS / emergency alert activation from the wearable',
-          'live location tracking',
-          'geofencing',
-          'safety timer',
-          'BLE pairing',
-        ],
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.sosbleapp.sosbleapp',
       },
     ],
-    engineering: [
-      'Background services keep safety features working when the app is closed',
-      'Native Android/iOS BLE integration',
-    ],
-    services: ['[TODO]'],
-    deployment: ['[TODO]'],
-    stack: ['React Native', 'BLE', 'Native Android/iOS', 'Geolocation', 'Background Services'],
   },
   {
-    slug: 'iot-companion',
-    title: 'IoT Device Companion App',
-    theme: 'iot',
-    tier: 'featured',
-    status: '[TODO]',
-    overview:
-      'Cross-platform app that communicates with BLE hardware through custom native modules for device monitoring and configuration.',
-    features: [
-      {
-        group: 'Product',
-        items: [
-          'device scan/connect',
-          'live monitoring',
-          'device configuration',
-          'live data streaming',
-        ],
-      },
-    ],
-    engineering: [
-      'Custom Kotlin + Swift native BLE modules',
-      'Sub-200ms UI update latency over Socket.IO',
-    ],
-    services: ['[TODO]'],
-    deployment: ['[TODO]'],
-    stack: ['React Native', 'Kotlin', 'Swift', 'BLE', 'Native Modules', 'Socket.IO'],
-  },
-  {
-    slug: 'merchant-sales',
-    title: 'Merchant Sales Operations App',
-    theme: 'merchant',
-    tier: 'featured',
-    status: '[TODO]',
-    overview:
-      'Merchant-facing app for catalog browsing, merchant onboarding and day-to-day sales inquiries.',
-    features: [
-      {
-        group: 'Product',
-        items: ['catalog browsing', 'merchant onboarding', 'sales inquiry workflow'],
-      },
-    ],
-    engineering: ['Centralized Redux Toolkit state', 'Zod-validated API layer'],
-    services: ['[TODO]'],
-    deployment: ['iOS/Android build preparation and store distribution'],
-    stack: [
-      'React Native CLI',
-      'TypeScript',
-      'Redux Toolkit',
-      'React Navigation',
-      'Axios',
-      'Zod',
-    ],
-  },
-  {
-    slug: 'professional-network',
-    title: 'Professional Community Network App',
+    slug: 'vbc',
+    title: 'Veteran Business Community (VBC)',
     theme: 'network',
     tier: 'featured',
-    status: '[TODO]',
+    status: 'shipped',
     overview:
-      'Mobile community platform where members connect, communicate and share business opportunities.',
+      'Business networking platform for Australian veterans. Members can showcase businesses, share updates, and connect around collaboration, events, and career development.',
+    features: [
+      {
+        group: 'Community',
+        items: [
+          'Business promotion through user-created posts and profiles',
+          'Story sharing for community updates',
+          'Job opportunity creation and management',
+          'Event creation and participation',
+          'Community networking for veterans and professionals',
+        ],
+      },
+    ],
+    stack: ['React Native', 'REST APIs', 'Firebase'],
+    links: [{ label: 'Website', href: 'https://veteranbc.com/' }],
+  },
+  {
+    slug: 'outfitter',
+    title: 'Outfitter – Adventure Activity Booking Platform',
+    theme: 'booking',
+    tier: 'more',
+    status: 'shipped',
+    overview:
+      'Booking platform for adventure activity providers. Users can explore, filter, and book outdoor experiences across white-label brands.',
+    features: [
+      {
+        group: 'Booking',
+        items: [
+          'End-to-end booking for adventure and outdoor activities',
+          'Payment gateway integrations including Stripe and Authorize.Net',
+          'Activity filtering across multiple criteria',
+          'White-label support with theme-based UI customization',
+        ],
+      },
+    ],
+    stack: ['React Native', 'REST APIs'],
+    links: [
+      {
+        label: 'Outfitter Service',
+        href: 'https://apps.apple.com/us/app/outfitter-service/id6474230644',
+      },
+      { label: 'HUNT365', href: 'https://apps.apple.com/us/app/hunt365/id6475015468' },
+    ],
+  },
+  {
+    slug: 'man-on',
+    title: 'Man-On – Baseball Scoring Application',
+    theme: 'scoring',
+    tier: 'more',
+    status: '',
+    overview:
+      'US-based scoring application for baseball games. Built with React Native and JavaScript, with storage and UI libraries for scoring workflows.',
     features: [
       {
         group: 'Product',
-        items: ['social feed', 'connections', 'messaging', 'community interaction'],
+        items: [
+          'Scoring flows that follow baseball rules',
+          'UI for in-game scoring',
+          'API integration for data retrieval',
+        ],
       },
     ],
-    engineering: ['[TODO]'],
-    services: ['[TODO]'],
-    deployment: ['[TODO]'],
-    stack: ['React Native', 'REST APIs', 'real-time communication'],
-  },
-  {
-    slug: 'scoring-app',
-    title: 'Scoring Application',
-    theme: 'scoring',
-    tier: 'more',
-    status: '[TODO]',
-    overview:
-      'Mobile scoring application delivered at a previous employer [CONFIRM what is scored]',
-    stack: ['React Native', 'JavaScript', 'REST APIs'],
-  },
-  {
-    slug: 'booking-app',
-    title: 'Booking Application',
-    theme: 'booking',
-    tier: 'more',
-    status: '[TODO]',
-    overview: 'Mobile booking application: browse availability and manage bookings [CONFIRM]',
-    stack: ['React Native', 'JavaScript', 'REST APIs'],
-  },
-  {
-    slug: 'wellness-commerce',
-    title: 'Health & Wellness E-commerce App',
-    theme: 'commerce',
-    tier: 'more',
-    status: 'in-progress',
-    overview:
-      'E-commerce app with ERP-backed catalog and orders, online payments, shipping integration and scheduled reminder notifications.',
-    stack: ['React Native', 'payment gateway', 'shipping integration', 'local notifications'],
-  },
-  {
-    slug: 'barcode-registration',
-    title: 'Barcode Registration & Scanning App',
-    theme: 'scan',
-    tier: 'more',
-    status: 'in-progress [CONFIRM]',
-    overview:
-      'Admin-only registration, barcode generation with a validity period, and scan-to-log of entries into a spreadsheet.',
-    stack: ['React Native', 'barcode generation/scanning'],
+    stack: ['React Native', 'JavaScript (ES6+)', 'REST APIs'],
   },
 ]
 
@@ -284,6 +205,17 @@ function sanitizeOptionalList(values: string[] | undefined) {
   return cleaned.length > 0 ? cleaned : undefined
 }
 
+function sanitizeLinks(links: ProjectLink[] | undefined) {
+  if (!links) return undefined
+  const cleaned = links
+    .map((link) => ({
+      label: cleanText(link.label),
+      href: cleanText(link.href),
+    }))
+    .filter((link) => isFilled(link.label) && isFilled(link.href))
+  return cleaned.length > 0 ? cleaned : undefined
+}
+
 function sanitizeProject(project: RawProject): Project {
   const role = cleanText(project.role)
   return {
@@ -299,6 +231,8 @@ function sanitizeProject(project: RawProject): Project {
     services: sanitizeOptionalList(project.services),
     deployment: sanitizeOptionalList(project.deployment),
     stack: filledList(project.stack),
+    links: sanitizeLinks(project.links),
+    placeholder: Boolean(project.placeholder),
   }
 }
 
@@ -311,7 +245,11 @@ export const featuredProjects: Project[] = projects.filter((project) => project.
 
 export const moreProjects: Project[] = projects.filter((project) => project.tier === 'more')
 
-export function getFeaturedProjectBySlug(slug: string | undefined): Project | undefined {
+export function getProjectBySlug(slug: string | undefined): Project | undefined {
   if (!slug) return undefined
-  return featuredProjects.find((project) => project.slug === slug)
+  return projects.find((project) => project.slug === slug && !project.placeholder)
+}
+
+export function getFeaturedProjectBySlug(slug: string | undefined): Project | undefined {
+  return getProjectBySlug(slug)
 }

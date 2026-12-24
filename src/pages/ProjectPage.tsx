@@ -4,7 +4,7 @@ import { type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { projectPageCopy } from '../data/copy'
 import { profile, profileText } from '../data/profile'
-import { featuredProjects, getFeaturedProjectBySlug } from '../data/projects'
+import { getProjectBySlug, projects } from '../data/projects'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { brandIcon } from '../lib/brandIcons'
 import { isFilled } from '../lib/content'
@@ -20,6 +20,7 @@ import type { Project } from '../lib/schema'
 import { Card } from '../components/ui/Card'
 import { Chip } from '../components/ui/Chip'
 import { ProjectArt } from '../components/ui/ProjectArt'
+import { ProjectLinks } from '../components/ui/ProjectLinks'
 import { Reveal } from '../components/ui/Reveal'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -114,7 +115,7 @@ function BackToProjects({ className }: { className: string }) {
 
 export function ProjectPage() {
   const { slug } = useParams()
-  const project = getFeaturedProjectBySlug(slug)
+  const project = getProjectBySlug(slug)
   const reduced = useReducedMotion()
 
   if (!project) {
@@ -137,7 +138,8 @@ export function ProjectPage() {
   const status = projectStatusLabel(project.status)
   const stack = publicProjectList(project.stack)
   const ndaNote = profileText(profile.ndaNote)
-  const { previous, next } = projectNeighbors(featuredProjects, project.slug)
+  const detailProjects = projects.filter((item) => !item.placeholder)
+  const { previous, next } = projectNeighbors(detailProjects, project.slug)
 
   return (
     <article
@@ -198,6 +200,14 @@ export function ProjectPage() {
             <Reveal>
               <CaseSection id={copy.overviewId} title={copy.overview}>
                 <p className="m-0 max-w-3xl text-[length:var(--text-base)] text-muted">{overview}</p>
+              </CaseSection>
+            </Reveal>
+          ) : null}
+
+          {project.links && project.links.length > 0 ? (
+            <Reveal>
+              <CaseSection id="project-links" title={copy.links}>
+                <ProjectLinks links={project.links} />
               </CaseSection>
             </Reveal>
           ) : null}

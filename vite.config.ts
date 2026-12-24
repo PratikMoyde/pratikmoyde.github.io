@@ -1,13 +1,20 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 
-const PLACEHOLDER_ORIGIN = 'https://example.com'
+const DEFAULT_ORIGIN = 'https://pratikmoyde.github.io'
+
+function normalizeBase(value: string): string {
+  const trimmed = value.trim()
+  if (!trimmed || trimmed === '/') return '/'
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`
+}
 
 function seoFilesPlugin(siteUrl: string): Plugin {
-  const origin = (siteUrl || PLACEHOLDER_ORIGIN).replace(/\/$/, '')
+  const origin = (siteUrl || DEFAULT_ORIGIN).replace(/\/$/, '')
 
   return {
     name: 'seo-files',
@@ -22,8 +29,8 @@ function seoFilesPlugin(siteUrl: string): Plugin {
       mkdirSync(dist, { recursive: true })
 
       const projectsSource = readFileSync(resolve(process.cwd(), 'src/data/projects.ts'), 'utf8')
-      const slugs = [...projectsSource.matchAll(/slug:\s*'([^']+)'[\s\S]*?tier:\s*'([^']+)'/g)]
-        .filter((match) => match[2] === 'featured')
+      const slugs = [...projectsSource.matchAll(/slug:\s*'([^']+)'[\s\S]*?tier:\s*'([^']+)'[\s\S]*?(?:placeholder:\s*(true|false))?/g)]
+        .filter((match) => match[3] !== 'true' && !match[1].startsWith('project-placeholder'))
         .map((match) => match[1])
       const paths = ['/', ...slugs.map((slug) => `/projects/${slug}`)]
       const urls = paths
@@ -50,7 +57,19 @@ ${urls}
   }
 }
 
-function preloadPrimaryFontPlugin(): Plugin {
+function githubPagesPlugin(): Plugin {
+  return {
+    name: 'github-pages-spa',
+    closeBundle() {
+      const dist = resolve(process.cwd(), 'dist')
+      mkdirSync(dist, { recursive: true })
+      copyFileSync(resolve(dist, 'index.html'), resolve(dist, '404.html'))
+      writeFileSync(resolve(dist, '.nojekyll'), '')
+    },
+  }
+}
+
+function preloadPrimaryFontPlugin(base: string): Plugin {
   return {
     name: 'preload-primary-font',
     transformIndexHtml: {
@@ -61,7 +80,8 @@ function preloadPrimaryFontPlugin(): Plugin {
           (file) => file.includes('inter-latin-wght-normal') && file.endsWith('.woff2'),
         )
         if (!fontFile) return html
-        const tag = `<link rel="preload" href="/${fontFile}" as="font" type="font/woff2" crossorigin>`
+        const href = `${base}${fontFile}`.replace(/\/{2,}/g, '/')
+        const tag = `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`
         return html.replace('</head>', `    ${tag}\n  </head>`)
       },
     },
@@ -71,8 +91,16 @@ function preloadPrimaryFontPlugin(): Plugin {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const siteUrl = env.VITE_SITE_URL?.trim() ?? ''
+  const base = normalizeBase(env.VITE_BASE_PATH ?? '/')
 
   return {
-    plugins: [react(), tailwindcss(), seoFilesPlugin(siteUrl), preloadPrimaryFontPlugin()],
+    base,
+    plugins: [
+      react(),
+      tailwindcss(),
+      seoFilesPlugin(siteUrl),
+      preloadPrimaryFontPlugin(base),
+      githubPagesPlugin(),
+    ],
   }
 })

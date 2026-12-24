@@ -696,6 +696,12 @@
   border-bottom: 0;
 }
 
+.contact-form,
+.contact-form .grid,
+.contact-form .grid > * {
+  min-width: 0;
+}
+
 .field-input {
   display: block;
   width: 100%;
