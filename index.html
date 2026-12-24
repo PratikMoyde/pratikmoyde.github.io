@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pratik Moyde — Senior React Native Developer | Indore, India</title>
+    <meta
+      name="description"
+      content="Pratik Moyde — Senior React Native Developer in Indore, Madhya Pradesh, India. I build production iOS & Android apps — BLE, real-time, offline-first."
+    />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+    <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f14" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Pratik Moyde" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="Pratik Moyde" />
+    <meta property="og:title" content="Pratik Moyde — Senior React Native Developer | Indore, India" />
+    <meta
+      property="og:description"
+      content="Pratik Moyde — Senior React Native Developer in Indore, Madhya Pradesh, India. I build production iOS & Android apps — BLE, real-time, offline-first."
+    />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pratik Moyde, Senior React Native Developer" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pratik Moyde — Senior React Native Developer | Indore, India" />
+    <meta
+      name="twitter:description"
+      content="Pratik Moyde — Senior React Native Developer in Indore, Madhya Pradesh, India. I build production iOS & Android apps — BLE, real-time, offline-first."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.png" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Pratik Moyde",
+        "jobTitle": "Senior React Native Developer",
+        "knowsAbout": ["React Native", "TypeScript", "BLE", "iOS", "Android"],
+        "description": "Pratik Moyde — Senior React Native Developer in Indore, Madhya Pradesh, India. I build production iOS & Android apps — BLE, real-time, offline-first.",
+        "email": "pratikmoyde1925@gmail.com",
+        "url": "%VITE_SITE_URL%",
+        "image": "%VITE_SITE_URL%/og-image.png",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Indore",
+          "addressRegion": "Madhya Pradesh",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/pratik-moyde-194439210",
+          "https://github.com/pratikmoyde",
+          "https://medium.com/@pratikmoyde1925"
+        ]
+      }
+    </script>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
+          var themeColor = theme === 'light' ? '#fafaf9' : '#0b0f14';
+          var metas = document.querySelectorAll('meta[name="theme-color"]');
+          for (var i = 0; i < metas.length; i += 1) {
+            if (!metas[i].getAttribute('media')) metas[i].setAttribute('content', themeColor);
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

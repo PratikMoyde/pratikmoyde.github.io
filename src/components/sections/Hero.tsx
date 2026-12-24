@@ -1,0 +1,226 @@
+import type { MouseEvent } from 'react'
+import { heroCopy } from '../../data/copy'
+import { profile, profileText } from '../../data/profile'
+import { skills } from '../../data/skills'
+import { useCountUp, parseCountStat } from '../../hooks/useCountUp'
+import { useInView } from '../../hooks/useInView'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { scrollToId } from '../../lib/motion'
+import { Button } from '../ui/Button'
+import { Chip } from '../ui/Chip'
+import { ResumeLink } from '../ui/ResumeLink'
+import { Reveal } from '../ui/Reveal'
+import { SocialLinks } from '../ui/SocialLinks'
+
+function renderNowrapPhrase(text: string, phrase: string) {
+  const index = text.indexOf(phrase)
+  if (index === -1) return text
+  return (
+    <>
+      {text.slice(0, index)}
+      <span className="hero-nowrap">{phrase}</span>
+      {text.slice(index + phrase.length)}
+    </>
+  )
+}
+
+function StatValue({ value }: { value: string }) {
+  const reduced = useReducedMotion()
+  const parsed = parseCountStat(value)
+  const { ref, inView } = useInView<HTMLSpanElement>(0.4)
+  const counted = useCountUp(parsed?.target ?? 0, inView, reduced)
+
+  if (!parsed) {
+    return <span>{value}</span>
+  }
+
+  return (
+    <span ref={ref}>
+      {parsed.prefix}
+      {counted}
+      {parsed.suffix}
+    </span>
+  )
+}
+
+function PhoneVisual() {
+  return (
+    <div className="phone-stage" aria-hidden="true">
+      {heroCopy.chips.map((chip, index) => (
+        <span
+          key={chip}
+          className={`float-chip ${index === 0 ? 'float-chip-a' : index === 1 ? 'float-chip-b' : 'float-chip-c'}`}
+        >
+          <Chip>{chip}</Chip>
+        </span>
+      ))}
+      <div className="phone-frame">
+        <span className="phone-notch" />
+        <div className="phone-screen">
+          <span className="phone-skel" />
+          <span className="phone-skel" />
+          <span className="phone-skel" />
+          <span className="ble-ring" />
+          <span className="ble-ring-delay" />
+          <span className="ble-core" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function TechMarquee() {
+  const items = skills.flatMap((group) => group.items)
+  const loop = [...items, ...items]
+
+  return (
+    <div className="marquee" role="region" aria-label={heroCopy.marqueeLabel}>
+      <div className="marquee-track">
+        {loop.map((item, index) => (
+          <Chip
+            key={`${item}-${index}`}
+            className={`shrink-0 whitespace-nowrap ${index >= items.length ? 'marquee-copy' : ''}`}
+            decorative={index >= items.length}
+          >
+            {item}
+          </Chip>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function Hero() {
+  const reduced = useReducedMotion()
+  const name = profileText(profile.name)
+  const title = profileText(profile.title)
+  const tagline = profileText(profile.tagline)
+  const subline = profileText(profile.subline)
+  const openTo = profileText(profile.openTo)
+  const location = profileText(profile.location)
+
+  const go = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    event.preventDefault()
+    scrollToId(id, reduced)
+  }
+
+  return (
+    <>
+      <section
+        id="hero"
+        aria-labelledby={heroCopy.headingId}
+        className="hero-shell scroll-mt-[var(--nav-height)]"
+      >
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="hero-glow" aria-hidden="true" />
+        <div className="hero-inner relative mx-auto flex min-h-[calc(100dvh-var(--nav-height))] w-full max-w-5xl flex-col justify-center px-[var(--space-page)] py-3 md:py-10">
+          <div className="grid items-center gap-3 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-10">
+            <div>
+              {openTo ? (
+                <Reveal>
+                  <p className="m-0 inline-flex min-h-8 items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-[length:var(--text-xs)] text-muted">
+                    <span className="avail-dot" aria-hidden="true" />
+                    {openTo}
+                  </p>
+                </Reveal>
+              ) : null}
+
+              {location ? (
+                <Reveal delay={0.04}>
+                  <p className="mt-2 mb-0 text-[length:var(--text-sm)] text-muted">{location}</p>
+                </Reveal>
+              ) : null}
+
+              {name ? (
+                <Reveal delay={0.06}>
+                  <h1
+                    id={heroCopy.headingId}
+                    className="hero-name mt-2 text-[length:var(--text-hero)] font-semibold tracking-tighter text-fg md:mt-3"
+                  >
+                    {name}
+                  </h1>
+                  <span className="hero-name-rule mt-2 block h-0.5 w-12 bg-accent" aria-hidden="true" />
+                </Reveal>
+              ) : (
+                <h1 id={heroCopy.headingId} className="sr-only">
+                  {heroCopy.phoneLabel}
+                </h1>
+              )}
+
+              {title ? (
+                <Reveal delay={0.12}>
+                  <p className="role-pill mt-3 mb-0">
+                    <span className="avail-dot" aria-hidden="true" />
+                    {title}
+                  </p>
+                </Reveal>
+              ) : null}
+
+              {tagline ? (
+                <Reveal delay={0.18}>
+                  <p className="hero-tagline mt-3 max-w-xl text-[length:var(--text-base)] text-fg">
+                    {renderNowrapPhrase(tagline, 'offline-first')}
+                  </p>
+                </Reveal>
+              ) : null}
+
+              {subline ? (
+                <Reveal delay={0.2}>
+                  <p className="hero-subline mt-2 max-w-xl text-[length:var(--text-sm)] text-muted">
+                    {subline}
+                  </p>
+                </Reveal>
+              ) : null}
+
+              <Reveal delay={0.24}>
+                <div className="hero-ctas mt-4 flex flex-wrap items-center gap-2 md:mt-5 md:gap-3">
+                  <Button href="#projects" onClick={(event) => go(event, 'projects')}>
+                    {heroCopy.viewProjects}
+                  </Button>
+                  <ResumeLink />
+                  <Button
+                    href="#contact"
+                    variant="tertiary"
+                    onClick={(event) => go(event, 'contact')}
+                  >
+                    {heroCopy.contactMe}
+                  </Button>
+                </div>
+              </Reveal>
+
+              <div data-hero-slot="social" className="mt-3 flex flex-wrap items-center gap-3">
+                <SocialLinks />
+              </div>
+            </div>
+
+            <Reveal delay={0.16} className="min-w-0">
+              <PhoneVisual />
+              <p className="sr-only">{heroCopy.phoneLabel}</p>
+            </Reveal>
+          </div>
+
+          {profile.stats.length > 0 ? (
+            <Reveal delay={0.3}>
+              <ul
+                className="hero-stats mt-3 grid list-none grid-cols-2 gap-2 p-0 md:mt-6 md:grid-cols-4 md:gap-3"
+                aria-label={heroCopy.statsLabel}
+              >
+                {profile.stats.map((stat) => (
+                  <li key={stat.label} className="min-w-0">
+                    <p className="m-0 break-words text-[length:var(--text-lg)] font-medium text-fg">
+                      <StatValue value={stat.value} />
+                    </p>
+                    <p className="mt-1 mb-0 break-words text-[length:var(--text-xs)] text-muted">
+                      {stat.label}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ) : null}
+        </div>
+      </section>
+      <TechMarquee />
+    </>
+  )
+}

@@ -1,0 +1,13 @@
+---
+description: Global portfolio UI, motion, content, and accessibility rules
+alwaysApply: true
+---
+
+# Portfolio rules
+
+- Mobile-first. Verify layouts at 320 / 375 / 768 / 1280px. No horizontal scroll at any width.
+- Animate only `transform` and `opacity`. All motion must respect `prefers-reduced-motion` via the shared hook/util in `src/hooks/usePrefersReducedMotion.ts` and `src/lib/motion.ts`.
+- No heavy libraries: no three.js, no scroll-jacking, no cursor effects.
+- All content comes from `src/data/*.ts`. Never hardcode copy in components.
+- Semantic HTML, visible focus states, WCAG AA contrast, touch targets >= 44px.
+- Sober aesthetic: one accent colour, generous spacing, no gradients-everywhere.

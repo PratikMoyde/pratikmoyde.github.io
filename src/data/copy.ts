@@ -1,0 +1,138 @@
+export const sectionCopy = {
+  about: {
+    eyebrow: 'About',
+    title: 'About',
+    headingId: 'about-heading',
+    focusLabel: 'What I do',
+    exploringLabel: 'Now exploring',
+    proofLabel: 'Proof points',
+  },
+  skills: {
+    eyebrow: 'Skills',
+    title: 'Skills',
+    headingId: 'skills-heading',
+  },
+  experience: {
+    eyebrow: 'Experience',
+    title: 'Experience',
+    headingId: 'experience-heading',
+    current: 'Current',
+  },
+  projects: {
+    eyebrow: 'Projects',
+    title: 'Selected work',
+    headingId: 'projects-heading',
+    subline: '9+ projects delivered · 5+ built end-to-end',
+    more: 'More work',
+    moreId: 'projects-more',
+    readCaseStudy: 'View case study',
+    extraStack: '+{count}',
+    status: {
+      shipped: 'Shipped',
+      'in-progress': 'In progress',
+    },
+  },
+} as const
+
+export const projectPageCopy = {
+  headingId: 'project-heading',
+  caseStudy: 'Case study',
+  overview: 'Overview',
+  overviewId: 'project-overview',
+  functionality: 'Key functionality',
+  functionalityId: 'project-functionality',
+  engineering: 'Engineering highlights',
+  engineeringId: 'project-engineering',
+  services: 'Services & integrations',
+  servicesId: 'project-services',
+  deployment: 'Release & deployment',
+  deploymentId: 'project-deployment',
+  summaryLabel: 'Project summary',
+  role: 'Role',
+  status: 'Status',
+  stack: 'Stack',
+  backToProjects: 'Back to projects',
+  previous: 'Previous project',
+  next: 'Next project',
+  confidentialName: 'Confidential client project',
+  pagerLabel: 'More projects',
+  ndaTitle: 'Under NDA',
+  walkthrough: 'Ask for a walkthrough',
+  walkthroughHref: '/#contact',
+} as const
+
+export const heroCopy = {
+  headingId: 'hero-heading',
+  keyword: 'React Native',
+  viewProjects: 'View my work',
+  contactMe: 'Contact me',
+  statsLabel: 'Highlights',
+  proofLabel: 'Proof points',
+  marqueeLabel: 'Technologies',
+  phoneLabel: 'Abstract mobile app preview',
+  chips: ['BLE', 'Socket.IO', 'FCM'],
+} as const
+
+export const resumeCopy = {
+  download: 'Download resume',
+  short: 'Resume',
+} as const
+
+export const socialCopy = {
+  listLabel: 'Social links',
+  email: 'Email',
+  whatsapp: 'WhatsApp',
+  linkedin: 'LinkedIn',
+  github: 'GitHub',
+  medium: 'Medium',
+} as const
+
+export const contactCopy = {
+  eyebrow: 'Contact',
+  title: 'Contact',
+  headingId: 'contact-heading',
+  intro: (availability: string) => `${availability}. Send a note, or reach out directly.`,
+  introFallback: 'Send a note, or reach out directly.',
+  directLabel: 'Direct options',
+  formTitle: 'Send a message',
+  form: {
+    name: 'Name',
+    email: 'Email',
+    phone: 'Phone number',
+    phoneHint: 'Optional. Used only to reply to your inquiry.',
+    phoneCountry: 'Country calling code',
+    phoneSearch: 'Search countries',
+    phoneSuggested: 'Suggested',
+    phoneEmpty: 'No countries found',
+    phoneList: 'Countries',
+    message: 'Message',
+    submit: 'Send message',
+    submitting: 'Sending…',
+    success: 'Thanks — your message is on its way. I will reply soon.',
+    error: 'Something went wrong. Please try again, or email me directly.',
+    rateLimited: 'Please wait 30 seconds before sending another message.',
+    missingKey:
+      'The contact form is not configured yet. Email me directly and I will get back to you.',
+    subject: 'Portfolio contact',
+    errors: {
+      name: 'Enter a name between 2 and 80 characters.',
+      email: 'Enter a valid email address.',
+      phone: (country: string, callingCode: string) =>
+        callingCode
+          ? `Enter a valid phone number for ${country} (+${callingCode})`
+          : `Enter a valid phone number for ${country}`,
+      message: 'Enter a message between 10 and 2000 characters.',
+    },
+  },
+} as const
+
+export const footerCopy = {
+  backToTop: 'Back to top',
+  copyright: (year: number, name: string) => `© ${year} ${name}`,
+} as const
+
+export const mobileContactCopy = {
+  barLabel: 'Quick contact',
+  whatsapp: 'WhatsApp',
+  email: 'Email',
+} as const
