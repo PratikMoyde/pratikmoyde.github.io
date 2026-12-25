@@ -223,85 +223,545 @@
   animation: pulse-dot 1.8s ease-out infinite;
 }
 
-.system-stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 12.5rem;
-  padding: 1.4rem 0.5rem 1.1rem;
+.arch-stage-slot {
+  width: 100%;
+  min-width: 0;
 }
 
-.system-stack {
+.arch-stage {
   position: relative;
-  display: grid;
-  width: min(16.5rem, 100%);
-  gap: 0.7rem;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.7rem 0.35rem 0.85rem 0.85rem;
+  overflow: visible;
 }
 
-.system-layer {
-  display: flex;
-  min-height: 3.35rem;
+.arch-glow {
+  position: absolute;
+  inset: 8% 6% 10%;
+  pointer-events: none;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 34%, transparent),
+    transparent 70%
+  );
+  opacity: 0.55;
+}
+
+.arch-glitter {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.arch-spark {
+  position: absolute;
+  left: var(--spark-x);
+  top: var(--spark-y);
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 80%, white);
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.arch-signal {
+  position: absolute;
+  top: 1.35rem;
+  bottom: 1.5rem;
+  left: 0.28rem;
+  z-index: 0;
+  width: 0.7rem;
+  pointer-events: none;
+}
+
+.arch-signal-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: color-mix(in srgb, var(--accent) 42%, transparent);
+  transform: translateX(-50%);
+}
+
+.arch-signal-track {
+  position: absolute;
+  inset: 0;
+}
+
+.arch-signal-pulse {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+  opacity: 0.9;
+}
+
+.arch-cards {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.9rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arch-card {
+  min-width: 0;
+}
+
+.arch-card-float,
+.arch-card-face {
+  min-width: 0;
+}
+
+.arch-card-face {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 1rem;
-  background: color-mix(in srgb, var(--surface) 88%, var(--bg));
-  padding: 0.7rem 0.85rem;
-  animation: chip-float 5.6s ease-in-out infinite;
+  gap: 0.7rem;
+  overflow: visible;
+  isolation: isolate;
+  border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+  border-radius: 0.95rem;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
 }
 
-.system-layer-b {
-  animation-delay: 0.45s;
+.arch-card-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
 }
 
-.system-layer-c {
-  animation-delay: 0.9s;
+.arch-card-face::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: 1;
+  border-radius: calc(0.95rem - 1px);
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  pointer-events: none;
 }
 
-.system-layer-index {
+.arch-card-shimmer,
+.arch-card-glow {
+  position: absolute;
+  pointer-events: none;
+}
+
+.arch-card-shimmer {
+  inset: -70%;
+  z-index: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 68%,
+    color-mix(in srgb, var(--accent) 88%, white) 78%,
+    transparent 90%
+  );
+  opacity: 0;
+}
+
+.arch-card-glow {
+  inset: -10px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 38%, transparent),
+    transparent 72%
+  );
+  opacity: 0;
+}
+
+.arch-card-index,
+.arch-card-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.arch-card-index {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
   color: var(--accent);
 }
 
-.system-layer-copy {
+.arch-card-copy {
   display: grid;
   min-width: 0;
-  gap: 0.1rem;
+  gap: 0.05rem;
 }
 
-.system-layer-title {
+.arch-card-title {
   font-size: var(--text-sm);
   font-weight: 500;
+  line-height: 1.25;
   color: var(--text);
 }
 
-.system-layer-detail {
-  overflow: hidden;
+.arch-card-detail {
+  min-width: 0;
   font-size: var(--text-xs);
+  line-height: 1.3;
   color: var(--muted);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
-.system-pulse {
-  position: absolute;
-  right: -0.15rem;
-  bottom: -0.35rem;
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 999px;
-  background: var(--accent);
+@media (max-width: 767px) {
+  .arch-spark:nth-child(n + 13) {
+    display: none;
+  }
 }
 
-.system-pulse::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--accent);
-  animation: pulse-dot 1.8s ease-out infinite;
+@media (min-width: 768px) {
+  .arch-stage {
+    padding: 0.85rem 0.7rem 1rem 1rem;
+  }
+
+  .arch-cards {
+    gap: 1.7rem;
+  }
+
+  .arch-card.is-left {
+    margin-right: 0.9rem;
+  }
+
+  .arch-card.is-right {
+    margin-left: 0.9rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch-card-face:hover {
+    transform: translateY(-4px) scale(1.03);
+  }
+
+  .arch-card-face:hover .arch-card-glow {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arch-stage:not(.is-reduced) .arch-spark {
+    animation:
+      arch-spark-drift var(--spark-drift) ease-in-out infinite,
+      arch-spark-twinkle var(--spark-twinkle) ease-in-out infinite;
+    animation-delay: var(--spark-delay), var(--spark-delay);
+  }
+
+  .arch-stage:not(.is-reduced) .arch-signal-track {
+    animation: arch-signal-travel 5.2s linear infinite;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card {
+    animation: arch-card-in 520ms var(--ease) both;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(1) {
+    animation-delay: 60ms;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(2) {
+    animation-delay: 150ms;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(3) {
+    animation-delay: 240ms;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(4) {
+    animation-delay: 330ms;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(5) {
+    animation-delay: 420ms;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(6) {
+    animation-delay: 510ms;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(1) .arch-card-float {
+    animation: arch-float-6 4.2s ease-in-out 0.7s infinite;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(2) .arch-card-float {
+    animation: arch-float-8 5.1s ease-in-out 1.1s infinite;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(3) .arch-card-float {
+    animation: arch-float-7 4.6s ease-in-out 0.4s infinite;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(4) .arch-card-float {
+    animation: arch-float-10 5.8s ease-in-out 1.6s infinite;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(5) .arch-card-float {
+    animation: arch-float-9 4.9s ease-in-out 0.9s infinite;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(6) .arch-card-float {
+    animation: arch-float-8 5.4s ease-in-out 1.3s infinite;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card-shimmer {
+    animation:
+      arch-shimmer-spin 1.7s linear infinite,
+      arch-shimmer-slot 10.2s linear infinite;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(1) .arch-card-shimmer {
+    animation-delay: 0s, 0s;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(2) .arch-card-shimmer {
+    animation-delay: 0s, 1.7s;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(3) .arch-card-shimmer {
+    animation-delay: 0s, 3.4s;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(4) .arch-card-shimmer {
+    animation-delay: 0s, 5.1s;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(5) .arch-card-shimmer {
+    animation-delay: 0s, 6.8s;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(6) .arch-card-shimmer {
+    animation-delay: 0s, 8.5s;
+  }
+
+  .arch-card-face,
+  .arch-card-glow {
+    transition:
+      transform var(--duration-fast) var(--ease),
+      opacity var(--duration-fast) var(--ease);
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(1) .arch-card-float {
+    animation-name: arch-float-3;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(2) .arch-card-float {
+    animation-name: arch-float-4;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(3) .arch-card-float {
+    animation-name: arch-float-4;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(4) .arch-card-float {
+    animation-name: arch-float-5;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(5) .arch-card-float {
+    animation-name: arch-float-4;
+  }
+
+  .arch-stage:not(.is-reduced) .arch-card:nth-child(6) .arch-card-float {
+    animation-name: arch-float-3;
+  }
+}
+
+.arch-stage.is-reduced .arch-card,
+.arch-stage.is-reduced .arch-card-float,
+.arch-stage.is-reduced .arch-card-face,
+.arch-stage.is-reduced .arch-card-shimmer,
+.arch-stage.is-reduced .arch-signal-track,
+.arch-stage.is-reduced .arch-spark {
+  animation: none;
+  transition: none;
+}
+
+.arch-stage.is-reduced .arch-card,
+.arch-stage.is-reduced .arch-card-float,
+.arch-stage.is-reduced .arch-card-face {
+  opacity: 1;
+  transform: none;
+}
+
+.arch-stage.is-reduced .arch-glitter,
+.arch-stage.is-reduced .arch-signal-pulse,
+.arch-stage.is-reduced .arch-card-clip {
+  display: none;
+}
+
+@keyframes arch-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes arch-float-3 {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes arch-float-4 {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes arch-float-5 {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes arch-float-6 {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes arch-float-7 {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes arch-float-8 {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes arch-float-9 {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes arch-float-10 {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes arch-spark-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(5px, -7px);
+  }
+}
+
+@keyframes arch-spark-twinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes arch-signal-travel {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes arch-shimmer-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes arch-shimmer-slot {
+  0%,
+  15% {
+    opacity: 1;
+  }
+
+  16.7%,
+  100% {
+    opacity: 0;
+  }
 }
 
 #about.about-section {
@@ -418,35 +878,6 @@
   color: var(--accent);
 }
 
-.float-chip {
-  position: absolute;
-  z-index: 1;
-  animation: chip-float 5.6s ease-in-out infinite;
-}
-
-.float-chip:nth-child(2) {
-  animation-delay: 0.7s;
-}
-
-.float-chip:nth-child(3) {
-  animation-delay: 1.3s;
-}
-
-.float-chip-a {
-  top: 0.4rem;
-  left: 0;
-}
-
-.float-chip-b {
-  top: 38%;
-  right: 0;
-}
-
-.float-chip-c {
-  bottom: 0.6rem;
-  left: 0.2rem;
-}
-
 .marquee {
   overflow: hidden;
   border-block: 1px solid var(--border);
@@ -514,16 +945,6 @@
   }
 }
 
-@keyframes chip-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -534,10 +955,6 @@
 }
 
 @media (max-width: 359px) {
-  .system-stage {
-    display: none;
-  }
-
   .hero-stats {
     grid-template-columns: 1fr;
   }
@@ -551,10 +968,6 @@
   .hero-inner {
     min-height: auto;
     padding-block: 0.75rem 1.25rem;
-  }
-
-  .system-stage {
-    display: none;
   }
 }
 
@@ -582,24 +995,12 @@
     margin-top: 0.45rem;
     gap: 0.35rem;
   }
-
-  .system-stage {
-    display: none;
-  }
 }
 
 @media (min-width: 768px) {
   .hero-glow {
     right: 4%;
     top: 12%;
-  }
-
-  .system-stage {
-    min-height: 20rem;
-  }
-
-  .system-stack {
-    width: min(18.5rem, 100%);
   }
 
   .timeline-line,
@@ -1134,9 +1535,11 @@ html.has-mobile-contact-bar #contact {
 
   .hero-grid,
   .avail-dot::after,
-  .system-layer,
-  .system-pulse::after,
-  .float-chip,
+  .arch-card,
+  .arch-card-float,
+  .arch-spark,
+  .arch-signal-track,
+  .arch-card-shimmer,
   .marquee-track,
   .project-art-pulse,
   .project-art-pulse-delay,
@@ -1146,6 +1549,24 @@ html.has-mobile-contact-bar #contact {
   .project-art-float-delay,
   .project-art-sweep {
     animation: none;
+  }
+
+  .arch-card-face,
+  .arch-card-glow {
+    transition: none;
+  }
+
+  .arch-card,
+  .arch-card-float,
+  .arch-card-face {
+    opacity: 1;
+    transform: none;
+  }
+
+  .arch-glitter,
+  .arch-signal-pulse,
+  .arch-card-clip {
+    display: none;
   }
 
   .btn-primary:hover::after,

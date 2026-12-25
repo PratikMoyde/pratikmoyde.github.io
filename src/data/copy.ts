@@ -87,11 +87,13 @@ export const heroCopy = {
   proofLabel: 'Proof points',
   marqueeLabel: 'Technologies',
   phoneLabel: 'Mobile architecture overview',
-  chips: ['BLE', 'Socket.IO', 'React Native'],
   layers: [
-    { title: 'Interface', detail: 'React Native screens' },
-    { title: 'Application', detail: 'State, flows, and APIs' },
-    { title: 'Device layer', detail: 'BLE, realtime, and native' },
+    { title: 'Interface', detail: 'React Native screens and animations' },
+    { title: 'Application', detail: 'State, navigation and APIs' },
+    { title: 'Data', detail: 'Offline storage and media handling' },
+    { title: 'Real-time', detail: 'Sockets and push notifications' },
+    { title: 'Device layer', detail: 'BLE, IoT and native modules' },
+    { title: 'Delivery', detail: 'App Store, Play Store and OTA updates' },
   ],
 } as const
 

@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react'
-import type { MouseEvent } from 'react'
+import type { CSSProperties, MouseEvent } from 'react'
 import { heroCopy } from '../../data/copy'
 import { profile, profileText } from '../../data/profile'
 import { skills } from '../../data/skills'
@@ -44,32 +44,68 @@ function StatValue({ value }: { value: string }) {
   )
 }
 
+const ARCH_SPARKS = Array.from({ length: 28 }, (_, index) => ({
+  id: index,
+  x: (index * 37 + 11) % 100,
+  y: (index * 53 + 7) % 100,
+  delay: (index % 9) * 0.35,
+  drift: 7 + (index % 5),
+  twinkle: 1.6 + (index % 4) * 0.35,
+}))
+
 function ArchitectureVisual() {
+  const reduced = useReducedMotion()
+
   return (
-    <div className="system-stage" aria-hidden="true">
-      {heroCopy.chips.map((chip, index) => (
-        <span
-          key={chip}
-          className={`float-chip ${index === 0 ? 'float-chip-a' : index === 1 ? 'float-chip-b' : 'float-chip-c'}`}
-        >
-          <Chip>{chip}</Chip>
+    <div className={`arch-stage${reduced ? ' is-reduced' : ''}`}>
+      <div className="arch-glow" aria-hidden="true" />
+      {reduced ? null : (
+        <div className="arch-glitter" aria-hidden="true">
+          {ARCH_SPARKS.map((spark) => (
+            <span
+              key={spark.id}
+              className="arch-spark"
+              style={
+                {
+                  '--spark-x': `${spark.x}%`,
+                  '--spark-y': `${spark.y}%`,
+                  '--spark-delay': `${spark.delay}s`,
+                  '--spark-drift': `${spark.drift}s`,
+                  '--spark-twinkle': `${spark.twinkle}s`,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+      )}
+      <div className="arch-signal" aria-hidden="true">
+        <span className="arch-signal-line" />
+        <span className="arch-signal-track">
+          <span className="arch-signal-pulse" />
         </span>
-      ))}
-      <div className="system-stack">
-        {heroCopy.layers.map((layer, index) => (
-          <div
-            key={layer.title}
-            className={`system-layer ${index === 0 ? 'system-layer-a' : index === 1 ? 'system-layer-b' : 'system-layer-c'}`}
-          >
-            <span className="system-layer-index">{String(index + 1).padStart(2, '0')}</span>
-            <span className="system-layer-copy">
-              <span className="system-layer-title">{layer.title}</span>
-              <span className="system-layer-detail">{layer.detail}</span>
-            </span>
-          </div>
-        ))}
-        <span className="system-pulse" />
       </div>
+      <ol className="arch-cards" aria-label={heroCopy.phoneLabel}>
+        {heroCopy.layers.map((layer, index) => (
+          <li
+            key={layer.title}
+            className={`arch-card ${index % 2 === 0 ? 'is-left' : 'is-right'}`}
+          >
+            <div className="arch-card-float">
+              <div className="arch-card-face">
+                <span className="arch-card-clip" aria-hidden="true">
+                  <span className="arch-card-shimmer" />
+                </span>
+                <span className="arch-card-glow" aria-hidden="true" />
+                <span className="arch-card-index">{String(index + 1).padStart(2, '0')}</span>
+                <span className="arch-card-copy">
+                  <span className="arch-card-title">{layer.title}</span>
+                  <span className="arch-card-detail">{layer.detail}</span>
+                </span>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   )
 }
@@ -193,9 +229,8 @@ export function Hero() {
               </div>
             </div>
 
-            <Reveal delay={0.16} className="min-w-0">
+            <Reveal delay={0.16} className="arch-stage-slot min-w-0 w-full">
               <ArchitectureVisual />
-              <p className="sr-only">{heroCopy.phoneLabel}</p>
             </Reveal>
           </div>
 
