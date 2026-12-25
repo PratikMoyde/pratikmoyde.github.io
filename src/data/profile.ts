@@ -38,14 +38,14 @@ export type Profile = {
   certifications: string[]
 }
 
-const stats: Stat[] = [{ value: '5+', label: 'Years experience' }]
+const stats: Stat[] = []
 
 export const profile: Profile = {
   name: 'Pratik Moyde',
   title: 'Senior React Native Developer',
   tagline: 'I build production Android and iOS apps with React Native.',
   subline:
-    'Scalable mobile products with hardware integrations, real-time communication, and clear application architecture.',
+    '5+ years of experience building scalable, well-architected mobile products with real-time communication and hardware integrations.',
   location: 'Indore, Madhya Pradesh, India',
   summary:
     'Senior React Native developer with 5+ years designing and shipping production Android and iOS applications. I work across product architecture, hardware integrations, real-time communication, and release delivery for client and product teams. My focus is maintainable mobile systems: clear navigation and state, reliable native capabilities, and experiences that hold up in real-world use.',

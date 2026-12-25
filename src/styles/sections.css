@@ -10,7 +10,8 @@
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
 }
 
-.card::after {
+.card::after,
+.marquee-chip::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -22,7 +23,9 @@
 }
 
 .card:hover::after,
-.card:focus-within::after {
+.card:focus-within::after,
+.marquee-chip:hover::after,
+.marquee-chip:focus-within::after {
   opacity: 1;
 }
 
@@ -342,10 +345,10 @@
 
 .arch-card-clip {
   position: absolute;
-  inset: 0;
-  z-index: 0;
+  inset: 1px;
+  z-index: 2;
   overflow: hidden;
-  border-radius: inherit;
+  border-radius: calc(0.95rem - 1px);
   pointer-events: none;
 }
 
@@ -368,15 +371,18 @@
 }
 
 .arch-card-shimmer {
-  inset: -70%;
-  z-index: 0;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0 68%,
-    color-mix(in srgb, var(--accent) 88%, white) 78%,
-    transparent 90%
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 16%, transparent) 48%,
+    transparent 100%
   );
   opacity: 0;
+  transform: translateX(-130%);
 }
 
 .arch-card-glow {
@@ -394,7 +400,7 @@
 .arch-card-index,
 .arch-card-copy {
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 .arch-card-index {
@@ -524,33 +530,31 @@
   }
 
   .arch-stage:not(.is-reduced) .arch-card-shimmer {
-    animation:
-      arch-shimmer-spin 1.7s linear infinite,
-      arch-shimmer-slot 10.2s linear infinite;
+    animation: arch-shimmer-pass 9.6s var(--ease) infinite;
   }
 
   .arch-stage:not(.is-reduced) .arch-card:nth-child(1) .arch-card-shimmer {
-    animation-delay: 0s, 0s;
+    animation-delay: 0.8s;
   }
 
   .arch-stage:not(.is-reduced) .arch-card:nth-child(2) .arch-card-shimmer {
-    animation-delay: 0s, 1.7s;
+    animation-delay: 2.4s;
   }
 
   .arch-stage:not(.is-reduced) .arch-card:nth-child(3) .arch-card-shimmer {
-    animation-delay: 0s, 3.4s;
+    animation-delay: 4s;
   }
 
   .arch-stage:not(.is-reduced) .arch-card:nth-child(4) .arch-card-shimmer {
-    animation-delay: 0s, 5.1s;
+    animation-delay: 5.6s;
   }
 
   .arch-stage:not(.is-reduced) .arch-card:nth-child(5) .arch-card-shimmer {
-    animation-delay: 0s, 6.8s;
+    animation-delay: 7.2s;
   }
 
   .arch-stage:not(.is-reduced) .arch-card:nth-child(6) .arch-card-shimmer {
-    animation-delay: 0s, 8.5s;
+    animation-delay: 8.8s;
   }
 
   .arch-card-face,
@@ -742,25 +746,28 @@
   }
 }
 
-@keyframes arch-shimmer-spin {
-  from {
-    transform: rotate(0deg);
+@keyframes arch-shimmer-pass {
+  0% {
+    opacity: 0;
+    transform: translateX(-130%);
   }
 
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes arch-shimmer-slot {
-  0%,
-  15% {
-    opacity: 1;
+  4% {
+    opacity: 0.7;
   }
 
-  16.7%,
+  12% {
+    opacity: 0.7;
+  }
+
+  16.6% {
+    opacity: 0;
+    transform: translateX(280%);
+  }
+
   100% {
     opacity: 0;
+    transform: translateX(280%);
   }
 }
 
@@ -895,6 +902,33 @@
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track {
   animation-play-state: paused;
+}
+
+.marquee-chip {
+  position: relative;
+  overflow: hidden;
+}
+
+.chip-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    56px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent 70%
+  );
+}
+
+.chip-spotlight:hover::before {
+  opacity: 1;
+}
+
+.chip-spotlight > * {
+  position: relative;
+  z-index: 1;
 }
 
 .timeline {
@@ -1517,6 +1551,7 @@ html.has-mobile-contact-bar #contact {
 
 @media (prefers-reduced-motion: reduce) {
   .card::after,
+  .marquee-chip::after,
   .card-interactive,
   .card-interactive:hover,
   .card-interactive:focus-within,

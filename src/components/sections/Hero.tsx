@@ -120,8 +120,9 @@ function TechMarquee() {
         {loop.map((item, index) => (
           <Chip
             key={`${item}-${index}`}
-            className={`shrink-0 whitespace-nowrap ${index >= items.length ? 'marquee-copy' : ''}`}
+            className={`marquee-chip shrink-0 whitespace-nowrap ${index >= items.length ? 'marquee-copy' : ''}`}
             decorative={index >= items.length}
+            spotlight
           >
             {item}
           </Chip>
