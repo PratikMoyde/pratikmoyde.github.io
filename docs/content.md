@@ -3,7 +3,7 @@ name: Pratik Moyde | title: Senior React Native Developer | location: Indore, Ma
 tagline: I build production iOS & Android apps — BLE, real-time, offline-first.
 subline: I build scalable, high-performance mobile and web applications that solve real-world problems.
 phone/whatsapp: +91 7400551925 (wa.me/917400551925)
-email: pratikmoyde1925@gmail.com
+email: pratikmoydedev@gmail.com
 linkedin: https://linkedin.com/in/pratikmoyde-194439210
 github: https://github.com/pratikmoyde
 medium: https://medium.com/@pratikmoyde1925

@@ -9,6 +9,8 @@
   --accent: #6c8cff;
   --accent-fg: #0b0f14;
   --danger: #f97066;
+  --available: #3ecf8e;
+  --available-fg: #062016;
 }
 
 [data-theme='light'] {
@@ -21,6 +23,8 @@
   --accent: #3b5bdb;
   --accent-fg: #ffffff;
   --danger: #b42318;
+  --available: #157a45;
+  --available-fg: #ffffff;
 }
 
 :root {

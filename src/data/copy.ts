@@ -1,11 +1,17 @@
 export const sectionCopy = {
   about: {
     eyebrow: 'About',
-    title: 'About me',
+    title:
+      "Hi, I'm Pratik, a Senior React Native Developer who takes mobile apps from idea to app store.",
+    titleAccent: 'Senior React Native Developer',
     headingId: 'about-heading',
+    p1: "I don't stop at screens. I shape the architecture, wire up the native layer, work with client and product teams, and see the app through to its App Store and Play Store release.",
+    highlight: '5+ years, Android and iOS, built for real-world use.',
+    p2: 'My edge is where software meets hardware: React Native front ends backed by Kotlin and Swift native modules, Bluetooth (BLE) devices and real-time communication, all on an architecture that stays maintainable as the product grows.',
     focusLabel: 'What I do',
-    exploringLabel: 'Now exploring',
+    exploringLabel: 'AI in my workflow',
     proofLabel: 'Proof points',
+    photoLabel: 'Profile photo',
   },
   skills: {
     eyebrow: 'Skills',
@@ -22,7 +28,7 @@ export const sectionCopy = {
     eyebrow: 'Projects',
     title: 'Featured projects',
     headingId: 'projects-heading',
-    subline: 'Selected mobile products. Store and website links are included where they are public.',
+    subline: 'Selected mobile products from client work. Names and screenshots are withheld under NDA.',
     more: 'More work',
     moreId: 'projects-more',
     readCaseStudy: 'View details',
@@ -47,6 +53,8 @@ export const projectPageCopy = {
   caseStudy: 'Case study',
   overview: 'Overview',
   overviewId: 'project-overview',
+  architecture: 'How it is built',
+  architectureId: 'project-architecture',
   functionality: 'Key functionality',
   functionalityId: 'project-functionality',
   engineering: 'Engineering highlights',
@@ -78,8 +86,13 @@ export const heroCopy = {
   statsLabel: 'Highlights',
   proofLabel: 'Proof points',
   marqueeLabel: 'Technologies',
-  phoneLabel: 'Abstract mobile app preview',
+  phoneLabel: 'Mobile architecture overview',
   chips: ['BLE', 'Socket.IO', 'React Native'],
+  layers: [
+    { title: 'Interface', detail: 'React Native screens' },
+    { title: 'Application', detail: 'State, flows, and APIs' },
+    { title: 'Device layer', detail: 'BLE, realtime, and native' },
+  ],
 } as const
 
 export const resumeCopy = {

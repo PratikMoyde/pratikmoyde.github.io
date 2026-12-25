@@ -14,7 +14,14 @@ const rawExperience: ExperienceItem[] = [
     org: 'Independent',
     period: 'March 2026 – Present',
     current: true,
-    points: [],
+    points: [
+      'Worked across 3–4 client mobile apps using React Native, JavaScript, and TypeScript.',
+      'Handled requirements, UI implementation, API integration, debugging, and release preparation.',
+      'Built reusable components, navigation flows, and state management for cross-platform apps.',
+      'Implemented native Android and iOS capabilities, including BLE and background functionality.',
+      'Implemented local persistence and offline-first workflows with SQLite, MMKV, and Realm.',
+      'Managed Android and iOS builds, signing, TestFlight, store submissions, and production releases.',
+    ],
   },
   {
     role: 'Software Engineer Level 2',

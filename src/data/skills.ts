@@ -28,7 +28,15 @@ const rawSkills: SkillGroup[] = [
   },
   {
     group: 'Tools',
-    items: ['Git / GitHub / GitLab', 'Android Studio', 'Xcode'],
+    items: [
+      'Git / GitHub / GitLab',
+      'Android Studio',
+      'Xcode',
+      'Cursor',
+      'GitHub Copilot',
+      'Claude',
+      'ChatGPT',
+    ],
   },
 ]
 

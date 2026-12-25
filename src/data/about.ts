@@ -7,16 +7,16 @@ export type AboutFocus = {
 
 const rawFocus: AboutFocus[] = [
   {
-    title: 'Scalable mobile applications',
-    body: '5+ years building scalable mobile applications and shipping production experiences for Android and iOS.',
+    title: 'Production mobile products',
+    body: '5+ years building scalable React Native applications and shipping Android and iOS experiences for client and product teams.',
   },
   {
     title: 'Hardware and real-time systems',
-    body: 'Hardware integrations, including Bluetooth Low Energy, and real-time communication for connected mobile products.',
+    body: 'Bluetooth Low Energy, connected-device workflows, and live communication features that need to stay reliable beyond the happy path.',
   },
   {
     title: 'Application architecture',
-    body: 'Mobile app architecture that keeps navigation, state, native integrations, and release workflows maintainable as products grow.',
+    body: 'Clear navigation, state, service layers, and native integrations so products remain maintainable as features and environments grow.',
   },
 ]
 

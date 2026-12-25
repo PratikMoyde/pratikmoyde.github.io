@@ -6,13 +6,21 @@ type SectionHeaderProps = {
   eyebrow: string
   title: string
   headingId: string
+  className?: string
+  titleClassName?: string
 }
 
-export function SectionHeader({ eyebrow, title, headingId }: SectionHeaderProps) {
+export function SectionHeader({
+  eyebrow,
+  title,
+  headingId,
+  className = 'max-w-2xl',
+  titleClassName = 'font-medium',
+}: SectionHeaderProps) {
   const reduced = useReducedMotion()
 
   return (
-    <header className="mb-10 max-w-2xl">
+    <header className={`mb-10 ${className}`}>
       <p className="m-0 font-mono text-[length:var(--text-xs)] uppercase tracking-[0.16em] text-muted">
         {eyebrow}
       </p>
@@ -26,7 +34,7 @@ export function SectionHeader({ eyebrow, title, headingId }: SectionHeaderProps)
       />
       <h2
         id={headingId}
-        className="mt-4 text-[length:var(--text-2xl)] font-medium tracking-tight text-fg"
+        className={`mt-4 text-[length:var(--text-2xl)] tracking-tight text-fg ${titleClassName}`}
       >
         {title}
       </h2>

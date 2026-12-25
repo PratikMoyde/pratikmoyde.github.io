@@ -18,10 +18,13 @@ export type Profile = {
   subline: string
   location: string
   summary: string
+  photoPath: string
+  photoAlt: string
   stats: Stat[]
   proof: string[]
   ndaNote: string
   openTo: string
+  availability: string
   email: string
   phone: string
   whatsapp: string
@@ -45,12 +48,16 @@ export const profile: Profile = {
     'Scalable mobile products with hardware integrations, real-time communication, and clear application architecture.',
   location: 'Indore, Madhya Pradesh, India',
   summary:
-    'Senior React Native developer with 5+ years building scalable mobile applications and shipping production Android and iOS products. Work spans hardware integrations, real-time communication, and application architecture for client and product teams.',
+    'Senior React Native developer with 5+ years designing and shipping production Android and iOS applications. I work across product architecture, hardware integrations, real-time communication, and release delivery for client and product teams. My focus is maintainable mobile systems: clear navigation and state, reliable native capabilities, and experiences that hold up in real-world use.',
+  photoPath: '/pratik-moyde.jpg',
+  photoAlt: 'Portrait of Pratik Moyde',
   stats: stats.filter((stat) => isFilled(stat.value) && isFilled(stat.label)),
   proof: filledList([]),
-  ndaNote: '',
+  ndaNote:
+    'Client work is under NDA. Project names and screenshots are withheld; detailed walkthroughs are available on request.',
   openTo: 'Open to full-time and freelance',
-  email: 'pratikmoyde1925@gmail.com',
+  availability: 'Actively working · Open for opportunities',
+  email: 'pratikmoydedev@gmail.com',
   phone: '+91 7400551925',
   whatsapp: 'https://wa.me/917400551925',
   whatsappMessage: 'Hi Pratik, I found your portfolio and wanted to talk about...',
@@ -107,4 +114,11 @@ export function profileResume(): { href: string; fileName: string } | undefined 
   const fileName = profileText(profile.resumeFileName)
   if (!href || !fileName) return undefined
   return { href, fileName }
+}
+
+export function profilePhoto(): { src: string; alt: string } | undefined {
+  const src = profileText(profile.photoPath)
+  const alt = profileText(profile.photoAlt)
+  if (!src || !alt) return undefined
+  return { src, alt }
 }

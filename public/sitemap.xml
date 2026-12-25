@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pratikmoyde.github.io/</loc></url>
-  <url><loc>https://pratikmoyde.github.io/projects/upopolis</loc></url>
-  <url><loc>https://pratikmoyde.github.io/projects/centarc-global</loc></url>
-  <url><loc>https://pratikmoyde.github.io/projects/vbc</loc></url>
-  <url><loc>https://pratikmoyde.github.io/projects/outfitter</loc></url>
-  <url><loc>https://pratikmoyde.github.io/projects/man-on</loc></url>
+  <url><loc>https://pratikmoyde.github.io/projects/realtime-chat</loc></url>
+  <url><loc>https://pratikmoyde.github.io/projects/single-vendor-shop</loc></url>
+  <url><loc>https://pratikmoyde.github.io/projects/device-monitor</loc></url>
+  <url><loc>https://pratikmoyde.github.io/projects/community-platform</loc></url>
+  <url><loc>https://pratikmoyde.github.io/projects/safety-platform</loc></url>
+  <url><loc>https://pratikmoyde.github.io/projects/iot-companion</loc></url>
+  <url><loc>https://pratikmoyde.github.io/projects/merchant-sales</loc></url>
+  <url><loc>https://pratikmoyde.github.io/projects/professional-network</loc></url>
+  <url><loc>https://pratikmoyde.github.io/projects/scoring-app</loc></url>
+  <url><loc>https://pratikmoyde.github.io/projects/booking-app</loc></url>
+  <url><loc>https://pratikmoyde.github.io/projects/wellness-commerce</loc></url>
+  <url><loc>https://pratikmoyde.github.io/projects/barcode-registration</loc></url>
 </urlset>

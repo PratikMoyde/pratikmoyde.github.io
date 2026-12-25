@@ -58,7 +58,7 @@ The workflow in `.github/workflows/deploy.yml` builds the Vite app and publishes
 
 - `base` defaults to `/`, which is correct for a user site.
 - `VITE_SITE_URL` is set to `https://pratikmoyde.github.io` in the workflow.
-- The build writes `404.html` as a copy of `index.html` so client routes such as `/projects/upopolis` load the SPA.
+- The build writes `404.html` as a copy of `index.html` so client routes such as `/projects/community-platform` load the SPA.
 - `.nojekyll` is included so GitHub Pages does not ignore files that start with `_`.
 
 ### Secrets

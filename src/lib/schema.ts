@@ -4,6 +4,7 @@ export const projectStatusSchema = z.enum(['shipped', 'in-progress'])
 export const projectTierSchema = z.enum(['featured', 'more'])
 export const projectThemeSchema = z.enum([
   'community',
+  'chat',
   'safety',
   'iot',
   'merchant',
@@ -34,6 +35,7 @@ export const projectSchema = z.object({
   status: projectStatusSchema.optional(),
   role: z.string().optional(),
   overview: z.string(),
+  architecture: z.array(z.string()).optional(),
   features: z.array(featureGroupSchema).optional(),
   engineering: z.array(z.string()).optional(),
   services: z.array(z.string()).optional(),

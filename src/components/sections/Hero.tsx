@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react'
 import type { MouseEvent } from 'react'
 import { heroCopy } from '../../data/copy'
 import { profile, profileText } from '../../data/profile'
@@ -43,9 +44,9 @@ function StatValue({ value }: { value: string }) {
   )
 }
 
-function PhoneVisual() {
+function ArchitectureVisual() {
   return (
-    <div className="phone-stage" aria-hidden="true">
+    <div className="system-stage" aria-hidden="true">
       {heroCopy.chips.map((chip, index) => (
         <span
           key={chip}
@@ -54,16 +55,20 @@ function PhoneVisual() {
           <Chip>{chip}</Chip>
         </span>
       ))}
-      <div className="phone-frame">
-        <span className="phone-notch" />
-        <div className="phone-screen">
-          <span className="phone-skel" />
-          <span className="phone-skel" />
-          <span className="phone-skel" />
-          <span className="ble-ring" />
-          <span className="ble-ring-delay" />
-          <span className="ble-core" />
-        </div>
+      <div className="system-stack">
+        {heroCopy.layers.map((layer, index) => (
+          <div
+            key={layer.title}
+            className={`system-layer ${index === 0 ? 'system-layer-a' : index === 1 ? 'system-layer-b' : 'system-layer-c'}`}
+          >
+            <span className="system-layer-index">{String(index + 1).padStart(2, '0')}</span>
+            <span className="system-layer-copy">
+              <span className="system-layer-title">{layer.title}</span>
+              <span className="system-layer-detail">{layer.detail}</span>
+            </span>
+          </div>
+        ))}
+        <span className="system-pulse" />
       </div>
     </div>
   )
@@ -96,7 +101,7 @@ export function Hero() {
   const title = profileText(profile.title)
   const tagline = profileText(profile.tagline)
   const subline = profileText(profile.subline)
-  const openTo = profileText(profile.openTo)
+  const availability = profileText(profile.availability) ?? profileText(profile.openTo)
   const location = profileText(profile.location)
 
   const go = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -116,11 +121,13 @@ export function Hero() {
         <div className="hero-inner relative mx-auto flex min-h-[calc(100dvh-var(--nav-height))] w-full max-w-5xl flex-col justify-center px-[var(--space-page)] py-3 md:py-10">
           <div className="grid items-center gap-3 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-10">
             <div>
-              {openTo ? (
+              {availability ? (
                 <Reveal>
-                  <p className="m-0 inline-flex min-h-8 items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-[length:var(--text-xs)] text-muted">
-                    <span className="avail-dot" aria-hidden="true" />
-                    {openTo}
+                  <p className="avail-chip m-0 inline-flex min-h-8 max-w-full items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-[length:var(--text-xs)] text-muted">
+                    <span className="avail-tick" aria-hidden="true">
+                      <Check size={11} strokeWidth={2.6} />
+                    </span>
+                    <span className="min-w-0">{availability}</span>
                   </p>
                 </Reveal>
               ) : null}
@@ -187,7 +194,7 @@ export function Hero() {
             </div>
 
             <Reveal delay={0.16} className="min-w-0">
-              <PhoneVisual />
+              <ArchitectureVisual />
               <p className="sr-only">{heroCopy.phoneLabel}</p>
             </Reveal>
           </div>

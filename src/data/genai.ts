@@ -10,10 +10,16 @@ export type GenAI = {
 }
 
 export const genai: GenAI = {
-  status: 'learning',
-  headline: 'Extending mobile engineering into GenAI',
-  exploring: filledList(['Python', 'Hugging Face', 'LangChain', 'RAG', 'LangGraph']),
-  note: 'Interested in AI features inside React Native apps (assistants, retrieval, summarisation).',
+  status: 'building',
+  headline: 'AI-assisted development',
+  exploring: filledList([
+    'Cursor',
+    'GitHub Copilot',
+    'Claude',
+    'ChatGPT',
+    'AI coding assistants',
+  ]),
+  note: 'I actively use Cursor, GitHub Copilot, Claude, ChatGPT, and similar tools to speed up implementation, debugging, and documentation. Architecture decisions, code review, and production quality remain engineer-owned.',
   projects: [],
 }
 

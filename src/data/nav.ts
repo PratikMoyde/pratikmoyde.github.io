@@ -35,4 +35,6 @@ export const uiCopy = {
   caseStudy: 'Case study',
   github: 'GitHub',
   linkedin: 'LinkedIn',
+  hireMe: 'Hire Me',
+  brand: 'Mobile Application Engineer',
 } as const

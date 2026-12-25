@@ -27,6 +27,27 @@ function SafetyArt() {
   )
 }
 
+function ChatArt() {
+  return (
+    <>
+      <g className="project-art-float">
+        <rect x="26" y="24" width="58" height="36" rx="12" fill="color-mix(in srgb, currentColor 14%, transparent)" />
+        <rect x="26" y="24" width="58" height="36" rx="12" />
+        <path d="M40 60v10l13-10" />
+        <path d="M38 38h34M38 46h22" />
+      </g>
+      <g className="project-art-float project-art-float-delay">
+        <rect x="76" y="42" width="52" height="32" rx="11" fill="color-mix(in srgb, currentColor 18%, transparent)" />
+        <rect x="76" y="42" width="52" height="32" rx="11" />
+        <path d="M114 74v9l-12-9" />
+        <path d="M86 54h28M86 62h18" />
+      </g>
+      <circle className="project-art-pulse" cx="118" cy="28" r="10" fill="color-mix(in srgb, currentColor 20%, transparent)" />
+      <path d="M114 28h8M118 24v8" />
+    </>
+  )
+}
+
 function CommunityArt() {
   return (
     <>
@@ -174,6 +195,7 @@ function ScanArt() {
 const artByTheme: Record<ProjectTheme, () => ReactNode> = {
   safety: SafetyArt,
   community: CommunityArt,
+  chat: ChatArt,
   iot: IotArt,
   merchant: MerchantArt,
   network: NetworkArt,

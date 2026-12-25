@@ -131,6 +131,7 @@ export function ProjectPage() {
       items: publicProjectList(group.items),
     }))
     .filter((group) => isFilled(group.group) && group.items.length > 0)
+  const architecture = publicProjectList(project.architecture)
   const engineering = publicProjectList(project.engineering)
   const services = publicProjectList(project.services)
   const deployment = publicProjectList(project.deployment)
@@ -200,6 +201,23 @@ export function ProjectPage() {
             <Reveal>
               <CaseSection id={copy.overviewId} title={copy.overview}>
                 <p className="m-0 max-w-3xl text-[length:var(--text-base)] text-muted">{overview}</p>
+              </CaseSection>
+            </Reveal>
+          ) : null}
+
+          {architecture.length > 0 ? (
+            <Reveal>
+              <CaseSection id={copy.architectureId} title={copy.architecture}>
+                <ol className="project-architecture m-0 list-none p-0">
+                  {architecture.map((item, index) => (
+                    <li key={item}>
+                      <span className="project-architecture-index" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ol>
               </CaseSection>
             </Reveal>
           ) : null}
